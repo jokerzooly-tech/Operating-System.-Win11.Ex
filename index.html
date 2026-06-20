@@ -1,0 +1,2674 @@
+<!-- ============================================================ -->
+<!-- ================= الجزء 1 من 10 ============================= -->
+<!-- ============================================================ -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📘 امتحان تفاعلي شامل – Using Operating System I</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f0f4fa;
+      font-family: 'Segoe UI', 'Tahoma', system-ui, sans-serif;
+      padding: 1.5rem 1rem;
+      color: #1a2a3f;
+      line-height: 1.8;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 2rem 2rem 3rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+    }
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      border-right: 8px solid #0a6cff;
+      padding-right: 1.2rem;
+      margin-bottom: 0.3rem;
+      color: #0b1e33;
+    }
+    .subhead {
+      color: #3a5670;
+      font-size: 1.1rem;
+      margin-bottom: 1.8rem;
+      padding-right: 2rem;
+      border-bottom: 2px dashed #dce5f0;
+      padding-bottom: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .lang-toggle {
+      display: flex;
+      gap: 10px;
+    }
+    .lang-toggle button {
+      padding: 6px 20px;
+      border: none;
+      border-radius: 30px;
+      font-weight: 600;
+      background: #e5eef9;
+      color: #0f2a44;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .lang-toggle button.active {
+      background: #0a6cff;
+      color: white;
+    }
+    .q-section {
+      margin-top: 2rem;
+    }
+    .q-section h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #0f3560;
+      margin-bottom: 1.2rem;
+      border-bottom: 3px solid #d6e4f2;
+      padding-bottom: 0.5rem;
+    }
+    .q-card {
+      background: #f9fcff;
+      border: 1px solid #e6eef7;
+      border-radius: 16px;
+      padding: 1.2rem 1.8rem;
+      margin-bottom: 1.2rem;
+      transition: 0.2s;
+    }
+    .q-card:hover {
+      border-color: #b0cce5;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .q-text {
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: #0b2a4a;
+    }
+    .q-answer {
+      margin-top: 0.6rem;
+      padding: 0.6rem 1.2rem;
+      background: #e5f5e5;
+      border-right: 5px solid #1f8a3c;
+      border-radius: 10px;
+      color: #0a3a1a;
+      font-weight: 500;
+      display: none;
+    }
+    .q-answer.show {
+      display: block;
+    }
+    .q-answer code {
+      background: #d0e8d0;
+      padding: 0.1rem 0.6rem;
+      border-radius: 6px;
+      font-family: 'Consolas', monospace;
+      font-size: 0.9rem;
+    }
+    .btn {
+      padding: 8px 20px;
+      border: none;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+      margin: 0.3rem 0.3rem 0 0;
+    }
+    .btn-answer {
+      background: #0a6cff;
+      color: white;
+    }
+    .btn-answer:hover {
+      background: #0055d4;
+    }
+    .btn-show-all {
+      background: #1f8a3c;
+      color: white;
+      padding: 10px 28px;
+      font-size: 1rem;
+    }
+    .btn-show-all:hover {
+      background: #156d2e;
+    }
+    .btn-hide-all {
+      background: #8a8a8a;
+      color: white;
+      padding: 10px 28px;
+      font-size: 1rem;
+    }
+    .btn-hide-all:hover {
+      background: #6a6a6a;
+    }
+    .badge {
+      background: #dce9f8;
+      border-radius: 30px;
+      padding: 0.05rem 0.9rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #06418a;
+      display: inline-block;
+      margin-right: 8px;
+    }
+    .footer-note {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 1rem;
+      background: #e4edf8;
+      padding: 0.8rem;
+      border-radius: 60px;
+      color: #0f3e6b;
+    }
+    .exam-controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 1.5rem 0;
+    }
+    .cmd-box {
+      background: #0d1a2b;
+      color: #d4e6ff;
+      padding: 0.8rem 1.4rem;
+      border-radius: 12px;
+      font-family: 'Consolas', monospace;
+      direction: ltr;
+      text-align: left;
+      margin: 0.6rem 0;
+      border-left: 4px solid #ffb347;
+      overflow-x: auto;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <h1>📘 امتحان تفاعلي شامل – Using Operating System I</h1>
+  <div class="subhead">
+    <span>🧠 400+ سؤال · يغطي المقرر كاملاً · اضغط لعرض الحل</span>
+    <div class="lang-toggle">
+      <button class="active" onclick="setLang('ar')">🇸🇦 عربي</button>
+      <button onclick="setLang('en')">🇬🇧 English</button>
+    </div>
+  </div>
+
+  <!-- أزرار التحكم -->
+  <div class="exam-controls">
+    <button class="btn btn-show-all" onclick="showAllAnswers()">📖 عرض كل الحلول</button>
+    <button class="btn btn-hide-all" onclick="hideAllAnswers()">🔒 إخفاء كل الحلول</button>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- القسم 1: أساسيات OS و Windows 11 (الأسئلة 1-20) -->
+  <!-- ============================================================ -->
+  <div class="q-section" id="sec1">
+    <h2>📌 ١. أساسيات نظام التشغيل و Windows 11 (١–٢٠)</h2>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١. ما هو نظام التشغيل (OS)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ برنامج يدير عتاد وبرمجيات الكمبيوتر، يوفر بيئة للتطبيقات. أمثلة: Windows, Linux, macOS.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">1. What is an Operating System (OS)?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Software that manages computer hardware and software resources, providing an environment for applications. Examples: Windows, Linux, macOS.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٢. عدد الوظائف الأساسية لنظام التشغيل؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ 6 وظائف: إدارة العمليات، إدارة الذاكرة، إدارة نظام الملفات، إدارة الأجهزة، الأمان والحماية، واجهة المستخدم.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">2. How many core functions does an OS have?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ 6 functions: Process Management, Memory Management, File System Management, Device Management, Security &amp; Protection, User Interface.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٣. ما هي وظيفة Process Management؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ إدارة تعدد المهام (Multitasking) عن طريق تقسيم وقت المعالج بين البرامج.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">3. What is Process Management?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Manages multitasking by dividing CPU time between programs.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٤. ما هي وظيفة Memory Management؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ تخصيص وتحرير ذاكرة RAM للبرامج.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">4. What is Memory Management?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Allocates and frees RAM for programs.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٥. ما هي وظيفة File System Management؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ تنظيم البيانات في ملفات ومجلدات وإدارة الصلاحيات.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">5. What is File System Management?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Organizes data into files/folders and manages permissions.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٦. ما هي Device Management؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ استخدام التعريفات (Drivers) للتواصل بين البرامج والعتاد.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">6. What is Device Management?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Uses drivers to communicate between software and hardware.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٧. ما هي مكونات واجهة المستخدم في نظام التشغيل؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ GUI (رسومية) و CLI (نصية).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">7. What are the User Interface types in an OS?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ GUI (graphical) and CLI (command-line).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٨. ما هو Windows 11؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ أحدث إصدار من نظام تشغيل Windows من Microsoft (صدر 2021).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">8. What is Windows 11?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ The latest version of the Windows operating system from Microsoft (released 2021).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٩. اذكر 3 ميزات جديدة في Windows 11.</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ 1. Start Menu في المنتصف 2. دعم تطبيقات Android 3. Widgets (أخبار، طقس).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">9. List 3 new features in Windows 11.</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ 1. Centered Start Menu 2. Android app support 3. Widgets (news, weather).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٠. ما هو الـ Taskbar في Windows؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ شريط المهام الموجود أسفل الشاشة، يحتوي على Start Button، أيقونات، System Tray.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">10. What is the Taskbar in Windows?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ The bar at the bottom of the screen, containing the Start button, icons, and System Tray.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١١. ما هي مكونات سطح المكتب (Desktop) في Windows؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ 1. Desktop Background 2. Taskbar 3. Recycle Bin</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">11. What are the Desktop components in Windows?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ 1. Desktop Background 2. Taskbar 3. Recycle Bin</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٢. ما هو Recycle Bin؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ مكان تخزين الملفات المحذوفة مؤقتاً، يمكن استعادتها منه.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">12. What is the Recycle Bin?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ A temporary storage for deleted files, from which they can be restored.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٣. كيف تحذف ملف نهائياً بحيث لا يمر على Recycle Bin؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Shift + Delete</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">13. How do you permanently delete a file so it doesn't go to Recycle Bin?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Shift + Delete</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٤. كيف تستعيد ملف من Recycle Bin؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Right-click على الملف → Restore، أو سحب الملف من السلة إلى سطح المكتب.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">14. How do you restore a file from Recycle Bin?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Right-click the file → Restore, or drag it from the Bin to the desktop.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٥. كيف تفرغ Recycle Bin بالكامل؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Right-click على أيقونة Recycle Bin → Empty Recycle Bin.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">15. How do you empty the Recycle Bin completely?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Right-click the Recycle Bin icon → Empty Recycle Bin.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٦. كيف تفعل تأكيد الحذف في Recycle Bin؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Right-click Recycle Bin → Properties → ✔ Display Delete Confirmation Dialog.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">16. How do you enable delete confirmation in Recycle Bin?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Right-click Recycle Bin → Properties → ✔ Display Delete Confirmation Dialog.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٧. ما هي Jump Lists؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ قائمة تظهر بالزر الأيمن على أيقونة في Taskbar، تعرض الملفات أو المواقع التي زارها المستخدم مؤخراً.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">17. What are Jump Lists?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ A list that appears when you right-click a Taskbar icon, showing recently accessed files or locations.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٨. ما هو System Tray؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ الجزء الأيمن من Taskbar، يحتوي على الوقت، الصوت، الشبكة، والإشعارات.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">18. What is the System Tray?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ The right section of the Taskbar, containing time, volume, network, and notifications.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٩. ما هو Widgets في Windows 11؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ لوحة تعرض أخبار، طقس، رياضة، أسهم، ومعلومات أخرى.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">19. What are Widgets in Windows 11?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ A panel showing news, weather, sports, stocks, and other information.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٢٠. كيف تفتح Widgets؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Click على أيقونة Widgets في Taskbar، أو <code>Win + W</code>.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">20. How do you open Widgets?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Click the Widgets icon on the Taskbar, or press <code>Win + W</code>.</div>
+    </div>
+  </div>
+  <!-- ============================================================ -->
+<!-- ================= الجزء 2 من 10 ============================= -->
+<!-- ============================================================ -->
+
+  <!-- ============================================================ -->
+  <!-- القسم 1: أساسيات OS و Windows 11 (الأسئلة 21-40) -->
+  <!-- ============================================================ -->
+  <div class="q-section" id="sec1b">
+    <h2>📌 ١. أساسيات نظام التشغيل و Windows 11 (٢١–٤٠)</h2>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٢١. ما هو الفرق بين Sleep و Shut Down؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Sleep يحفظ العمل ويعود بسرعة (توفير طاقة)، Shut Down يوقف الجهاز كلياً.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">21. What is the difference between Sleep and Shut Down?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Sleep saves work and resumes quickly (power saving), Shut Down turns off the computer completely.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٢٢. متى تستخدم Restart؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ عند حدوث مشاكل في النظام، أو بعد تثبيت تحديثات تتطلب إعادة تشغيل.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">22. When do you use Restart?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ When the system has issues, or after installing updates that require a restart.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٢٣. كيف تقفل جهازك بسرعة؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + L</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">23. How do you quickly lock your computer?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + L</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٢٤. كيف تسجل خروج المستخدم (Sign Out)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Start → اسم المستخدم → Sign Out.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">24. How do you Sign Out?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Start → User name → Sign Out.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٢٥. ما هي شاشة القفل (Lock Screen)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ شاشة تظهر عند تشغيل الجهاز أو قفله، تعرض خلفية ووقت وتاريخ.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">25. What is the Lock Screen?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ The screen that appears when starting or locking the device, showing background, time, and date.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٢٦. ما هو Start Menu؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ قائمة تظهر عند الضغط على Start Button، تحتوي على التطبيقات، البحث، وإعدادات الطاقة.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">26. What is the Start Menu?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ The menu that appears when clicking the Start button, containing apps, search, and power settings.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٢٧. اذكر أجزاء Start Menu الأربعة.</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ 1. Search Box 2. Pinned Apps 3. Recommended 4. User Account &amp; Power.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">27. List the four parts of the Start Menu.</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ 1. Search Box 2. Pinned Apps 3. Recommended 4. User Account &amp; Power.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٢٨. كيف تثبت تطبيق في Start Menu؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Start → All-Apps → Right-click التطبيق → Pin to Start.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">28. How do you pin an app to the Start Menu?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Start → All-Apps → Right-click the app → Pin to Start.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٢٩. كيف تثبت مجلد في Start Menu؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Right-click على المجلد → Pin to Start.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">29. How do you pin a folder to the Start Menu?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Right-click the folder → Pin to Start.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٣٠. ما هو Context Menu؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ قائمة تظهر عند الضغط بالزر الأيمن (Right-click) على سطح المكتب أو أي ملف.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">30. What is the Context Menu?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ The menu that appears when right-clicking on the desktop or a file.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٣١. ما هو اختصار فتح File Explorer؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + E</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">31. What is the shortcut to open File Explorer?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + E</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٣٢. ما هو اختصار فتح Settings؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + I</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">32. What is the shortcut to open Settings?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + I</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٣٣. ما هو اختصار إظهار سطح المكتب؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + D</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">33. What is the shortcut to show the desktop?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + D</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٣٤. ما هو اختصار فتح Task View؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + Tab</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">34. What is the shortcut to open Task View?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + Tab</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٣٥. ما هو اختصار إنشاء مجلد جديد؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Ctrl + Shift + N</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">35. What is the shortcut to create a new folder?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Ctrl + Shift + N</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٣٦. ما هو اختصار إعادة تسمية ملف؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>F2</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">36. What is the shortcut to rename a file?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>F2</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٣٧. ما هو اختصار فتح Task Manager؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Ctrl + Shift + Esc</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">37. What is the shortcut to open Task Manager?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Ctrl + Shift + Esc</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٣٨. ما هو اختصار Run (تشغيل)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + R</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">38. What is the shortcut for Run?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + R</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٣٩. ما هو اختصار إغلاق النافذة الحالية؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Alt + F4</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">39. What is the shortcut to close the current window?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Alt + F4</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٤٠. ما هو اختصار Refresh (تحديث)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>F5</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">40. What is the shortcut for Refresh?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>F5</code></div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- القسم 2: Task Manager و File Explorer (الأسئلة 41-60) -->
+  <!-- ============================================================ -->
+  <div class="q-section" id="sec2">
+    <h2>📌 ٢. Task Manager · File Explorer · البحث (٤١–٦٠)</h2>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٤١. ما هو Task Manager؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ أداة لعرض البرامج الجارية، مراقبة الأداء، وإنهاء المهام.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">41. What is Task Manager?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ A tool to view running programs, monitor performance, and end tasks.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٤٢. كيف تفتح Task Manager بثلاث طرق؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ 1. Ctrl+Shift+Esc 2. Ctrl+Alt+Del → Task Manager 3. Right-click Taskbar → Task Manager</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">42. How do you open Task Manager in 3 ways?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ 1. Ctrl+Shift+Esc 2. Ctrl+Alt+Del → Task Manager 3. Right-click Taskbar → Task Manager</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٤٣. ما هي علامة التبويب Processes في Task Manager؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ تعرض البرامج الجارية واستخدام CPU/Memory.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">43. What is the Processes tab in Task Manager?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Shows running programs and CPU/Memory usage.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٤٤. ما هي علامة التبويب Performance في Task Manager؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ تعرض أداء المعالج والذاكرة.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">44. What is the Performance tab in Task Manager?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Shows CPU and memory performance.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٤٥. ما هي علامة التبويب Startup في Task Manager؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ تعرض برامج بدء التشغيل وتمكن من تعطيلها.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">45. What is the Startup tab in Task Manager?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Shows startup programs and allows disabling them.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٤٦. كيف تنهي برنامج من Task Manager؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ اختيار البرنامج → End Task.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">46. How do you end a program from Task Manager?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Select the program → End Task.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٤٧. ما هو File Explorer؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ أداة لاستعراض وإدارة الملفات والمجلدات في Windows.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">47. What is File Explorer?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ A tool to browse and manage files and folders in Windows.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٤٨. كيف تفتح File Explorer؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ 1. Win+E 2. أيقونة المجلد في Taskbar 3. Start → اكتب "File Explorer"</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">48. How do you open File Explorer?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ 1. Win+E 2. Folder icon on Taskbar 3. Start → type "File Explorer"</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٤٩. ما هو Address Bar في File Explorer؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ شريط يعرض المسار الحالي، ويساعد في التنقل بين المجلدات.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">49. What is the Address Bar in File Explorer?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ The bar showing the current path, helping navigate between folders.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٥٠. ما هو Navigation Pane في File Explorer؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ الجزء الأيسر الذي يحتوي على Quick Access، OneDrive، This PC.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">50. What is the Navigation Pane in File Explorer?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ The left section containing Quick Access, OneDrive, This PC.</div>
+    </div>
+  </div>
+  <!-- ============================================================ -->
+<!-- ================= الجزء 3 من 10 ============================= -->
+<!-- ============================================================ -->
+
+  <!-- ============================================================ -->
+  <!-- القسم 2: Task Manager و File Explorer (الأسئلة 51-70) -->
+  <!-- ============================================================ -->
+  <div class="q-section" id="sec2b">
+    <h2>📌 ٢. Task Manager · File Explorer · البحث (٥١–٧٠)</h2>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٥١. ما هو Search Box في File Explorer؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ مربع البحث الموجود أعلى يمين، يبحث داخل المجلد الحالي.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">51. What is the Search Box in File Explorer?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ The search box at the top right, searching within the current folder.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٥٢. ماذا يعني <code>*.jpg</code> في البحث؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ البحث عن جميع ملفات JPG في المجلد الحالي.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">52. What does <code>*.jpg</code> mean in search?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Search for all JPG files in the current folder.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٥٣. ماذا يعني <code>*.pdf</code> في البحث؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ البحث عن جميع ملفات PDF في المجلد الحالي.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">53. What does <code>*.pdf</code> mean in search?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Search for all PDF files in the current folder.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٥٤. ماذا يعني <code>*report*.docx</code> في البحث؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ البحث عن ملفات Word تحتوي كلمة "report" في الاسم.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">54. What does <code>*report*.docx</code> mean in search?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Search for Word files containing "report" in the name.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٥٥. كيف تبحث عن صور JPG و PNG معاً؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>*.jpg OR *.png</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">55. How do you search for both JPG and PNG images?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>*.jpg OR *.png</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٥٦. ما هو Preview Pane؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ لوحة معاينة تظهر محتوى الملف دون فتحه (صور، نصوص، PDF).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">56. What is the Preview Pane?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ A preview panel showing file content without opening it (images, text, PDF).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٥٧. كيف تفتح Preview Pane؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Alt + P</code> أو View → Show → Preview Pane.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">57. How do you open the Preview Pane?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Alt + P</code> or View → Show → Preview Pane.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٥٨. ما هي طريقة العرض Details View؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ تعرض الملفات مع أعمدة: Name, Date modified, Type, Size.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">58. What is Details View?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Displays files with columns: Name, Date modified, Type, Size.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٥٩. كيف تغير العرض إلى Details View؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Ctrl + Shift + 6</code> أو من View → Details.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">59. How do you switch to Details View?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Ctrl + Shift + 6</code> or View → Details.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٦٠. كيف تضيف عمود جديد في Details View؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Right-click على رأس العمود → More... → اختيار الخاصية.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">60. How do you add a new column in Details View?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Right-click the column header → More... → select the property.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٦١. ما هو الترتيب (Sort) في File Explorer؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ ترتيب الملفات حسب خاصية معينة (الاسم، التاريخ، الحجم).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">61. What is Sort in File Explorer?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Arranging files by a specific property (name, date, size).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٦٢. كيف ترتب الملفات حسب الحجم تنازلياً؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Click على عمود Size، أو Right-click → Sort by → Size → Descending.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">62. How do you sort files by size descending?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Click the Size column, or Right-click → Sort by → Size → Descending.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٦٣. ما هو التجميع (Group) في File Explorer؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ تجميع الملفات في مجموعات حسب خاصية معينة (مثل النوع).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">63. What is Group in File Explorer?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Grouping files by a specific property (like Type).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٦٤. كيف تجمع الملفات حسب النوع؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Right-click → Group by → Type.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">64. How do you group files by Type?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Right-click → Group by → Type.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٦٥. كيف تطوي أو توسع مجموعة في File Explorer؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Click على السهم (▼ أو ▶) بجانب عنوان المجموعة.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">65. How do you collapse or expand a group in File Explorer?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Click the arrow (▼ or ▶) next to the group header.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٦٦. كيف تلغي التجميع في File Explorer؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Right-click → Group by → (None).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">66. How do you remove grouping in File Explorer?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Right-click → Group by → (None).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٦٧. ما هو اختصار تطبيق إعدادات العرض على كل المجلدات؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ View → Options → View tab → Apply to Folders.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">67. What is the shortcut to apply view settings to all folders?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ View → Options → View tab → Apply to Folders.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٦٨. كيف تفتح Command Prompt (CMD)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Win+R → اكتب <code>cmd</code> → Enter، أو من Start اكتب "cmd".</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">68. How do you open Command Prompt (CMD)?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Win+R → type <code>cmd</code> → Enter, or from Start type "cmd".</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٦٩. ما هو الأمر <code>dir</code> في CMD؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ عرض الملفات والمجلدات في المجلد الحالي.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">69. What is the <code>dir</code> command in CMD?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Displays files and folders in the current directory.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٧٠. ما هو الأمر <code>cd</code> في CMD؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ تغيير المجلد الحالي (Change Directory).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">70. What is the <code>cd</code> command in CMD?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Changes the current directory.</div>
+    </div>
+  </div>
+  <!-- ============================================================ -->
+<!-- ================= الجزء 4 من 10 ============================= -->
+<!-- ============================================================ -->
+
+  <!-- ============================================================ -->
+  <!-- القسم 2: CMD أوامر متقدمة (الأسئلة 71-90) -->
+  <!-- ============================================================ -->
+  <div class="q-section" id="sec2c">
+    <h2>📌 ٢. أوامر CMD المتقدمة · الشبكة · المستخدمين (٧١–٩٠)</h2>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٧١. ما هو الأمر <code>mkdir</code> في CMD؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ إنشاء مجلد جديد (Make Directory).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">71. What is the <code>mkdir</code> command in CMD?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Creates a new folder (Make Directory).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٧٢. ما هو الأمر <code>copy</code> في CMD؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ نسخ ملفات من مكان لآخر.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">72. What is the <code>copy</code> command in CMD?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Copies files from one location to another.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٧٣. ما هو الأمر <code>xcopy</code> في CMD؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ نسخ مجلدات كاملة مع محتوياتها (بما فيها المجلدات الفرعية).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">73. What is the <code>xcopy</code> command in CMD?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Copies entire folders with their contents (including subfolders).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٧٤. ما هو الأمر <code>move</code> في CMD؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ نقل ملفات (قص ولصق).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">74. What is the <code>move</code> command in CMD?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Moves files (cut and paste).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٧٥. ما هو الأمر <code>del</code> في CMD؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ حذف ملفات (نهائي، لا يمر على Recycle Bin).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">75. What is the <code>del</code> command in CMD?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Deletes files (permanently, bypasses Recycle Bin).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٧٦. ما هو الأمر <code>rmdir</code> في CMD؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ حذف مجلد (استخدم <code>/S</code> لحذف المجلدات الفرعية).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">76. What is the <code>rmdir</code> command in CMD?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Deletes a folder (use <code>/S</code> to delete subfolders).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٧٧. ما هو الأمر <code>ren</code> في CMD؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ إعادة تسمية ملف أو مجلد.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">77. What is the <code>ren</code> command in CMD?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Renames a file or folder.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٧٨. ما هو الأمر <code>cls</code> في CMD؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ مسح شاشة CMD.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">78. What is the <code>cls</code> command in CMD?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Clears the CMD screen.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٧٩. ما هو الأمر <code>exit</code> في CMD؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ إغلاق CMD.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">79. What is the <code>exit</code> command in CMD?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Closes CMD.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٨٠. ما هو الأمر <code>tree</code> في CMD؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ عرض هيكل المجلدات بشكل شجري.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">80. What is the <code>tree</code> command in CMD?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Displays the folder structure in a tree format.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٨١. ما هو الأمر <code>help</code> في CMD؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ عرض قائمة الأوامر المتاحة مع شرح مختصر.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">81. What is the <code>help</code> command in CMD?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Displays the list of available commands with brief descriptions.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٨٢. ما هو الأمر <code>ipconfig</code> في CMD؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ عرض إعدادات الشبكة (IP Address، Subnet Mask، Default Gateway).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">82. What is the <code>ipconfig</code> command in CMD?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Displays network settings (IP Address, Subnet Mask, Default Gateway).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٨٣. ما هو الأمر <code>ping</code> في CMD؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ اختبار الاتصال مع جهاز آخر على الشبكة (مثل <code>ping google.com</code>).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">83. What is the <code>ping</code> command in CMD?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Tests connectivity with another device on the network (e.g., <code>ping google.com</code>).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٨٤. ما هو الأمر <code>tracert</code> في CMD؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ تتبع مسار الحزم إلى وجهة معينة على الشبكة.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">84. What is the <code>tracert</code> command in CMD?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Traces the route of packets to a destination on the network.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٨٥. ما هو الأمر <code>net user</code> في CMD؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ عرض قائمة المستخدمين على الجهاز أو إدارة حسابات المستخدمين.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">85. What is the <code>net user</code> command in CMD?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Displays the list of users on the device or manages user accounts.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٨٦. كيف تنشئ مستخدم جديد عبر CMD؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>net user username password /add</code> (مثال: <code>net user Ahmed 123 /add</code>).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">86. How do you create a new user via CMD?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>net user username password /add</code> (e.g., <code>net user Ahmed 123 /add</code>).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٨٧. كيف تحذف مستخدم عبر CMD؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>net user username /delete</code> (مثال: <code>net user Ahmed /delete</code>).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">87. How do you delete a user via CMD?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>net user username /delete</code> (e.g., <code>net user Ahmed /delete</code>).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٨٨. كيف تغير كلمة مرور مستخدم عبر CMD؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>net user username newpassword</code> (مثال: <code>net user Ahmed 456</code>).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">88. How do you change a user's password via CMD?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>net user username newpassword</code> (e.g., <code>net user Ahmed 456</code>).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٨٩. ما هو الأمر <code>systeminfo</code> في CMD؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ عرض معلومات تفصيلية عن النظام (الإصدار، الذاكرة، المعالج).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">89. What is the <code>systeminfo</code> command in CMD?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Displays detailed system information (version, memory, processor).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٩٠. ما هو الأمر <code>shutdown</code> في CMD؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ إيقاف تشغيل الجهاز (<code>shutdown /s</code>) أو إعادة تشغيله (<code>shutdown /r</code>).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">90. What is the <code>shutdown</code> command in CMD?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Shuts down the computer (<code>shutdown /s</code>) or restarts it (<code>shutdown /r</code>).</div>
+    </div>
+  </div>
+  <!-- ============================================================ -->
+<!-- ================= الجزء 5 من 10 ============================= -->
+<!-- ============================================================ -->
+
+  <!-- ============================================================ -->
+  <!-- القسم 3: إدارة الملفات والتخصيص (الأسئلة 91-110) -->
+  <!-- ============================================================ -->
+  <div class="q-section" id="sec3">
+    <h2>📌 ٣. إدارة الملفات · التخصيص · الإعدادات (٩١–١١٠)</h2>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٩١. كيف تنشئ مجلد جديد على سطح المكتب؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Right-click → New → Folder، أو <code>Ctrl+Shift+N</code>.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">91. How do you create a new folder on the desktop?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Right-click → New → Folder, or <code>Ctrl+Shift+N</code>.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٩٢. كيف تنشئ ملف نصي جديد؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Right-click → New → Text Document → اكتب الاسم.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">92. How do you create a new text file?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Right-click → New → Text Document → type the name.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٩٣. كيف تنسخ ملف باستخدام لوحة المفاتيح؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ اختيار الملف → <code>Ctrl+C</code> → انتقل للمجلد → <code>Ctrl+V</code>.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">93. How do you copy a file using the keyboard?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Select the file → <code>Ctrl+C</code> → go to folder → <code>Ctrl+V</code>.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٩٤. كيف تنقل ملف باستخدام لوحة المفاتيح؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ اختيار الملف → <code>Ctrl+X</code> → انتقل للمجلد → <code>Ctrl+V</code>.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">94. How do you move a file using the keyboard?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Select the file → <code>Ctrl+X</code> → go to folder → <code>Ctrl+V</code>.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٩٥. ما هو الفرق بين Copy و Cut؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Copy يترك الأصل وينشئ نسخة، Cut ينقل الملف (يحذف من الأصل).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">95. What is the difference between Copy and Cut?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Copy leaves the original and creates a copy, Cut moves the file (deletes from original).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٩٦. كيف تنسخ ملف بالزر الأيمن للسحب؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ سحب الملف بالزر الأيمن إلى المجلد → Copy Here.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">96. How do you copy a file using right-drag?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Right-drag the file to the folder → Copy Here.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٩٧. كيف تنقل ملف بالزر الأيمن للسحب؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ سحب الملف بالزر الأيمن إلى المجلد → Move Here.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">97. How do you move a file using right-drag?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Right-drag the file to the folder → Move Here.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٩٨. كيف تنشئ اختصار لملف؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ سحب الملف بالزر الأيمن → Create Shortcut Here، أو <code>Alt + Drag</code>.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">98. How do you create a shortcut for a file?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Right-drag the file → Create Shortcut Here, or <code>Alt + Drag</code>.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٩٩. ما هي قاعدة السحب (Drag & Drop) بين الأقراص؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ نفس القرص → نقل (Move)، قرص مختلف → نسخ (Copy).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">99. What is the Drag & Drop rule between drives?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Same drive → Move, different drive → Copy.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٠٠. ماذا يحدث عند الضغط على <code>Ctrl</code> أثناء السحب؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ يقوم بعملية نسخ (Copy) حتى لو كان نفس القرص.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">100. What happens when you press <code>Ctrl</code> while dragging?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Forces a Copy even if on the same drive.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٠١. ماذا يحدث عند الضغط على <code>Shift</code> أثناء السحب؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ يقوم بعملية نقل (Move) حتى لو كان قرص مختلف.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">101. What happens when you press <code>Shift</code> while dragging?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Forces a Move even if on a different drive.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٠٢. اذكر 5 رموز ممنوعة في أسماء الملفات.</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>\ / : * ?</code> (جميعها: <code>\ / : * ? " &lt; &gt; |</code>)</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">102. List 5 illegal characters in filenames.</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>\ / : * ?</code> (all: <code>\ / : * ? " &lt; &gt; |</code>)</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٠٣. كيف تعيد تسمية ملف باستخدام <code>F2</code>؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ اختيار الملف → <code>F2</code> → كتابة الاسم الجديد → Enter.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">103. How do you rename a file using <code>F2</code>?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Select the file → <code>F2</code> → type new name → Enter.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٠٤. كيف تعيد تسمية عدة ملفات دفعة واحدة؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ اختيار كل الملفات → <code>F2</code> → كتابة اسم أساسي → Enter.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">104. How do you rename multiple files at once?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Select all files → <code>F2</code> → type a base name → Enter.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٠٥. كيف تفتح خصائص ملف (Properties)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Right-click على الملف → Properties.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">105. How do you open file Properties?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Right-click the file → Properties.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٠٦. كيف تغير البرنامج الافتراضي لفتح ملف؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Properties → General → Opens with → Change → اختيار برنامج.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">106. How do you change the default program to open a file?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Properties → General → Opens with → Change → select a program.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٠٧. ما هي صفة Read-only في خصائص الملف؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ تمنع تعديل الملف (للقراءة فقط).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">107. What is the Read-only attribute in file Properties?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Prevents the file from being modified.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٠٨. ما هي صفة Hidden في خصائص الملف؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ تخفي الملف عن العرض العادي في File Explorer.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">108. What is the Hidden attribute in file Properties?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Hides the file from normal view in File Explorer.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٠٩. كيف تغير خلفية سطح المكتب في Windows 11؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Personalization → Background → اختيار Picture/Solid Color/Slideshow.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">109. How do you change the desktop background in Windows 11?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Personalization → Background → choose Picture/Solid Color/Slideshow.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١١٠. ما هو Slideshow في خلفية سطح المكتب؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ عرض مجموعة صور تتغير تلقائياً على فترات زمنية.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">110. What is Slideshow in desktop background?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Displays a set of images that change automatically at intervals.</div>
+    </div>
+  </div>
+  <!-- ============================================================ -->
+<!-- ================= الجزء 6 من 10 ============================= -->
+<!-- ============================================================ -->
+
+  <!-- ============================================================ -->
+  <!-- القسم 3: التخصيص والإعدادات المتقدمة (الأسئلة 111-130) -->
+  <!-- ============================================================ -->
+  <div class="q-section" id="sec3b">
+    <h2>📌 ٣. التخصيص · الإعدادات · الحسابات · الشبكة (١١١–١٣٠)</h2>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١١١. ما هو Accent Color في Windows؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ لون التمييز المستخدم في Taskbar، Start Menu، Title Bars.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">111. What is Accent Color in Windows?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ The theme color used on Taskbar, Start Menu, Title Bars.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١١٢. كيف تختار لون التمييز تلقائياً من الخلفية؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Personalization → Colors → تشغيل "Automatically pick an accent color from my background".</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">112. How do you automatically pick accent color from the background?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Personalization → Colors → enable "Automatically pick an accent color from my background".</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١١٣. ما هو الفرق بين Dark Mode و Light Mode في Windows؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Dark Mode: خلفية داكنة وألوان تمييز بارزة، Light Mode: خلفية فاتحة وألوان زاهية.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">113. What is the difference between Dark Mode and Light Mode in Windows?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Dark Mode: dark background with prominent accent colors, Light Mode: light background with bright colors.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١١٤. ما هو Theme في Windows؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ مجموعة إعدادات (خلفية، ألوان، أصوات) تحفظ كوحدة واحدة.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">114. What is a Theme in Windows?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ A set of settings (background, colors, sounds) saved as one unit.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١١٥. كيف تحفظ ثيم مخصص في Windows؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Personalization → Themes → Save Theme.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">115. How do you save a custom theme in Windows?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Personalization → Themes → Save Theme.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١١٦. كيف تغير خلفية شاشة القفل (Lock Screen)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Personalization → Lock Screen → اختيار صورة أو Windows Spotlight.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">116. How do you change the Lock Screen background?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Personalization → Lock Screen → choose picture or Windows Spotlight.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١١٧. كيف تغير صورة حساب المستخدم؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Accounts → Your info → Browse for one → اختيار صورة.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">117. How do you change the user account picture?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Accounts → Your info → Browse for one → choose a picture.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١١٨. كيف تغير كلمة مرور حساب المستخدم؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Accounts → Sign-in options → Password → Change.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">118. How do you change the user account password?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Accounts → Sign-in options → Password → Change.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١١٩. كيف تضيف مستخدم جديد في Windows؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Accounts → Family & other users → Add someone else to this PC.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">119. How do you add a new user in Windows?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Accounts → Family & other users → Add someone else to this PC.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٢٠. كيف تحذف مستخدم من Windows؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Accounts → Family & other users → اختيار المستخدم → Remove.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">120. How do you delete a user from Windows?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Accounts → Family & other users → select user → Remove.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٢١. كيف تغير نوع حساب المستخدم (Standard/Administrator)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Accounts → Family & other users → اختيار المستخدم → Change account type.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">121. How do you change the user account type (Standard/Administrator)?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Accounts → Family & other users → select user → Change account type.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٢٢. كيف تتصل بشبكة Wi-Fi في Windows؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Click على أيقونة الشبكة في System Tray → اختيار الشبكة → Connect → إدخال كلمة المرور.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">122. How do you connect to a Wi-Fi network in Windows?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Click the network icon in System Tray → select network → Connect → enter password.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٢٣. كيف تعرض كلمة مرور شبكة Wi-Fi المتصلة؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Network & Internet → Wi-Fi → Hardware properties → View Wi-Fi security key.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">123. How do you show the password of a connected Wi-Fi network?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Network & Internet → Wi-Fi → Hardware properties → View Wi-Fi security key.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٢٤. كيف تغير إعدادات الشبكة (IP Address) يدوياً؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Network & Internet → Ethernet (أو Wi-Fi) → IP assignment → Edit → Manual.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">124. How do you manually change network settings (IP Address)?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Network & Internet → Ethernet (or Wi-Fi) → IP assignment → Edit → Manual.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٢٥. كيف تشارك ملفات أو مجلدات على الشبكة؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Right-click على المجلد → Properties → Sharing → Share → اختيار المستخدمين.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">125. How do you share files or folders on the network?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Right-click the folder → Properties → Sharing → Share → select users.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٢٦. كيف تفتح إعدادات الصوت في Windows؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Right-click على أيقونة الصوت في System Tray → Open Sound settings.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">126. How do you open Sound settings in Windows?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Right-click the sound icon in System Tray → Open Sound settings.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٢٧. كيف تفتح Volume Mixer في Windows؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Right-click على أيقونة الصوت → Open Volume Mixer (أو من Sound settings).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">127. How do you open Volume Mixer in Windows?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Right-click the sound icon → Open Volume Mixer (or from Sound settings).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٢٨. كيف تغير منطقة الوقت (Time Zone) في Windows؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Time & Language → Date & time → Time zone → اختيار المنطقة.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">128. How do you change the Time Zone in Windows?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Time & Language → Date & time → Time zone → select the region.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٢٩. كيف تضيف منطقة زمنية ثانية في Windows؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Time & Language → Date & time → Add clocks for different time zones.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">129. How do you add a second time zone in Windows?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Time & Language → Date & time → Add clocks for different time zones.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٣٠. كيف تغير لغة العرض في Windows؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Time & Language → Language & region → Windows display language → اختيار اللغة.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">130. How do you change the display language in Windows?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Time & Language → Language & region → Windows display language → select language.</div>
+    </div>
+  </div>
+  <!-- ============================================================ -->
+<!-- ================= الجزء 7 من 10 ============================= -->
+<!-- ============================================================ -->
+
+  <!-- ============================================================ -->
+  <!-- القسم 4: Virtual Desktops · Snap · الاختصارات (الأسئلة 131-150) -->
+  <!-- ============================================================ -->
+  <div class="q-section" id="sec4">
+    <h2>📌 ٤. Virtual Desktops · Snap · الاختصارات (١٣١–١٥٠)</h2>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٣١. ما هو Virtual Desktop؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ سطح مكتب افتراضي يمكن إنشاؤه لتنظيم النوافذ حسب المهمة.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">131. What is a Virtual Desktop?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ A virtual desktop that can be created to organize windows by task.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٣٢. كيف تنشئ Virtual Desktop جديد؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + Ctrl + D</code> أو من Task View → New Desktop.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">132. How do you create a new Virtual Desktop?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + Ctrl + D</code> or Task View → New Desktop.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٣٣. كيف تنتقل بين Virtual Desktops؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + Ctrl + Left/Right</code> أو من Task View.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">133. How do you switch between Virtual Desktops?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + Ctrl + Left/Right</code> or from Task View.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٣٤. كيف تنقل نافذة بين Virtual Desktops؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Task View → سحب النافذة إلى سطح المكتب المطلوب.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">134. How do you move a window between Virtual Desktops?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Task View → drag the window to the target desktop.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٣٥. كيف تغلق Virtual Desktop؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Task View → X على سطح المكتب (تنتقل النوافذ للسطح الأول).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">135. How do you close a Virtual Desktop?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Task View → X on the desktop (windows move to the first desktop).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٣٦. ما هي Snap Layouts في Windows 11؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ ميزة تظهر عند التمرير فوق زر Maximize، تقدم تخطيطات لترتيب النوافذ.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">136. What are Snap Layouts in Windows 11?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ A feature that appears when hovering over the Maximize button, offering layouts to arrange windows.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٣٧. كيف تضع نافذة في النصف الأيسر من الشاشة؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + Left</code> أو سحب النافذة إلى الحافة اليسرى.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">137. How do you snap a window to the left half of the screen?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + Left</code> or drag the window to the left edge.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٣٨. كيف تضع نافذة في النصف الأيمن من الشاشة؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + Right</code> أو سحب النافذة إلى الحافة اليمنى.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">138. How do you snap a window to the right half of the screen?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + Right</code> or drag the window to the right edge.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٣٩. كيف تكبر النافذة الحالية؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + Up</code> أو double-click على عنوان النافذة.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">139. How do you maximize the current window?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + Up</code> or double-click the window title bar.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٤٠. كيف تصغر النافذة الحالية؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + Down</code> (إذا كانت مكبرة، تصغر، وإذا كانت مصغرة، تطوى).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">140. How do you minimize the current window?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + Down</code> (if maximized, it restores; if restored, it minimizes).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٤١. ما هو اختصار فتح الإعدادات (Settings)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + I</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">141. What is the shortcut to open Settings?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + I</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٤٢. ما هو اختصار فتح File Explorer؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + E</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">142. What is the shortcut to open File Explorer?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + E</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٤٣. ما هو اختصار قفل الجهاز؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + L</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">143. What is the shortcut to lock the device?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + L</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٤٤. ما هو اختصار إظهار سطح المكتب؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + D</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">144. What is the shortcut to show the desktop?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + D</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٤٥. ما هو اختصار فتح Task View؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + Tab</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">145. What is the shortcut to open Task View?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + Tab</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٤٦. ما هو اختصار Run (تشغيل)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + R</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">146. What is the shortcut for Run?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + R</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٤٧. ما هو اختصار فتح Task Manager؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Ctrl + Shift + Esc</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">147. What is the shortcut to open Task Manager?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Ctrl + Shift + Esc</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٤٨. ما هو اختصار إنشاء مجلد جديد؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Ctrl + Shift + N</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">148. What is the shortcut to create a new folder?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Ctrl + Shift + N</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٤٩. ما هو اختصار إعادة تسمية ملف؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>F2</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">149. What is the shortcut to rename a file?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>F2</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٥٠. ما هو اختصار Refresh (تحديث)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>F5</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">150. What is the shortcut for Refresh?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>F5</code></div>
+    </div>
+  </div>
+  <!-- ============================================================ -->
+<!-- ================= الجزء 8 من 10 ============================= -->
+<!-- ============================================================ -->
+
+  <!-- ============================================================ -->
+  <!-- القسم 5: الشبكة · الإنترنت · الأمان (الأسئلة 151-170) -->
+  <!-- ============================================================ -->
+  <div class="q-section" id="sec5">
+    <h2>📌 ٥. الشبكة · الإنترنت · الأمان · التحديثات (١٥١–١٧٠)</h2>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٥١. كيف تفحص حالة الشبكة في Windows؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Network & Internet → Status → عرض حالة الشبكة.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">151. How do you check network status in Windows?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Network & Internet → Status → view network status.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٥٢. كيف تعرض خصائص الشبكة (IP, DNS, MAC)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Network & Internet → Ethernet (أو Wi-Fi) → Hardware properties.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">152. How do you display network properties (IP, DNS, MAC)?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Network & Internet → Ethernet (or Wi-Fi) → Hardware properties.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٥٣. كيف تنسى شبكة Wi-Fi محفوظة؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Network & Internet → Wi-Fi → Manage known networks → اختيار الشبكة → Forget.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">153. How do you forget a saved Wi-Fi network?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Network & Internet → Wi-Fi → Manage known networks → select network → Forget.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٥٤. كيف تشغل خاصية مشاركة الإنترنت (Mobile Hotspot)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Network & Internet → Mobile hotspot → تشغيل Share my internet connection.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">154. How do you enable Mobile Hotspot?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Network & Internet → Mobile hotspot → turn on Share my internet connection.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٥٥. كيف تغير إعدادات جدار الحماية (Firewall)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Privacy & security → Windows Security → Firewall & network protection.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">155. How do you change Firewall settings?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Privacy & security → Windows Security → Firewall & network protection.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٥٦. كيف تفحص وجود تحديثات Windows؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Windows Update → Check for updates.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">156. How do you check for Windows updates?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Windows Update → Check for updates.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٥٧. كيف توقف التحديثات التلقائية مؤقتاً؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Windows Update → Pause updates (لعدد معين من الأيام).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">157. How do you pause automatic updates temporarily?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Windows Update → Pause updates (for a certain number of days).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٥٨. كيف تعرض سجل التحديثات المثبتة؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Windows Update → Update history.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">158. How do you view installed update history?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Windows Update → Update history.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٥٩. كيف تغير إعدادات الخصوصية (الموقع، الكاميرا، الميكروفون)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Privacy & security → اختيار الإعداد المطلوب (Location, Camera, Microphone).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">159. How do you change privacy settings (location, camera, microphone)?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Privacy & security → select the desired setting (Location, Camera, Microphone).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٦٠. كيف تغير إعدادات مكافحة الفيروسات (Windows Defender)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Privacy & security → Windows Security → Virus & threat protection.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">160. How do you change antivirus settings (Windows Defender)?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Privacy & security → Windows Security → Virus & threat protection.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٦١. كيف تفحص الجهاز بحثاً عن الفيروسات؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Windows Security → Virus & threat protection → Quick scan أو Scan options.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">161. How do you scan the device for viruses?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Windows Security → Virus & threat protection → Quick scan or Scan options.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٦٢. كيف تغير إعدادات التطبيقات الافتراضية (Default Apps)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Apps → Default apps → اختيار التطبيق المطلوب.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">162. How do you change default apps settings?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Apps → Default apps → select the desired app.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٦٣. كيف تثبت تطبيق من Microsoft Store؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ فتح Microsoft Store → البحث عن التطبيق → Click Get أو Install.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">163. How do you install an app from Microsoft Store?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Open Microsoft Store → search for the app → Click Get or Install.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٦٤. كيف تلغي تثبيت تطبيق (Uninstall)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Apps → Installed apps → اختيار التطبيق → Uninstall.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">164. How do you uninstall an app?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Apps → Installed apps → select the app → Uninstall.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٦٥. كيف تغير إعدادات الطاقة (Power & Battery)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → System → Power & battery → اختيار خطة الطاقة.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">165. How do you change Power & Battery settings?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → System → Power & battery → select power plan.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٦٦. كيف تغير إعدادات الشاشة (Display)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → System → Display → تغيير السطوع، الدقة، الاتجاه.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">166. How do you change Display settings?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → System → Display → change brightness, resolution, orientation.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٦٧. كيف تغير دقة الشاشة؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → System → Display → Display resolution → اختيار الدقة.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">167. How do you change the screen resolution?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → System → Display → Display resolution → select resolution.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٦٨. كيف تشغل وضع الليل (Night Light)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → System → Display → Night light → Turn on now.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">168. How do you enable Night Light?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → System → Display → Night light → Turn on now.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٦٩. كيف تغير إعدادات الصوت المدخلات والمخرجات؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → System → Sound → اختيار جهاز الإخراج أو الإدخال.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">169. How do you change sound input/output settings?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → System → Sound → select output or input device.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٧٠. كيف تغير لغة إدخال لوحة المفاتيح؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Time & Language → Language & region → Keyboard → اختيار اللغة.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">170. How do you change the keyboard input language?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Time & Language → Language & region → Keyboard → select language.</div>
+    </div>
+  </div>
+  <!-- ============================================================ -->
+<!-- ================= الجزء 9 من 10 ============================= -->
+<!-- ============================================================ -->
+
+  <!-- ============================================================ -->
+  <!-- القسم 6: استكشاف الأخطاء · الأدوات · الإدارة (الأسئلة 171-190) -->
+  <!-- ============================================================ -->
+  <div class="q-section" id="sec6">
+    <h2>📌 ٦. استكشاف الأخطاء · الأدوات · الإدارة (١٧١–١٩٠)</h2>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٧١. كيف تفتح أداة "استكشاف الأخطاء وإصلاحها" (Troubleshooter)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → System → Troubleshoot → Other troubleshooters → اختيار الأداة المناسبة.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">171. How do you open the Troubleshooter?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → System → Troubleshoot → Other troubleshooters → select the appropriate tool.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٧٢. كيف تفتح "مدير الأجهزة" (Device Manager)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Right-click Start → Device Manager، أو اكتب "Device Manager" في Search.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">172. How do you open Device Manager?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Right-click Start → Device Manager, or type "Device Manager" in Search.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٧٣. كيف تحديث تعريف جهاز (Driver)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Device Manager → اختيار الجهاز → Right-click → Update driver → Search automatically.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">173. How do you update a device driver?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Device Manager → select the device → Right-click → Update driver → Search automatically.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٧٤. كيف تعرض معلومات النظام (System Information)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ اكتب "System Information" في Search، أو <code>msinfo32</code> في Run.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">174. How do you display System Information?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Type "System Information" in Search, or <code>msinfo32</code> in Run.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٧٥. كيف تفتح "مخطط الأقراص" (Disk Management)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Right-click Start → Disk Management، أو اكتب "Create and format hard disk partitions".</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">175. How do you open Disk Management?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Right-click Start → Disk Management, or type "Create and format hard disk partitions".</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٧٦. كيف تنظف القرص (Disk Cleanup)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ اكتب "Disk Cleanup" في Search → اختيار القرص → تحديد الملفات لحذفها.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">176. How do you run Disk Cleanup?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Type "Disk Cleanup" in Search → select drive → select files to delete.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٧٧. كيف تعرض حجم القرص والمساحة المتوفرة؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ File Explorer → This PC → عرض المساحة تحت كل قرص، أو Properties على القرص.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">177. How do you view disk size and available space?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ File Explorer → This PC → view space under each drive, or Properties on the drive.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٧٨. كيف تفتح "مجدول المهام" (Task Scheduler)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ اكتب "Task Scheduler" في Search، أو <code>taskschd.msc</code> في Run.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">178. How do you open Task Scheduler?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Type "Task Scheduler" in Search, or <code>taskschd.msc</code> in Run.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٧٩. كيف تفتح "عارض الأحداث" (Event Viewer)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ اكتب "Event Viewer" في Search، أو <code>eventvwr.msc</code> في Run.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">179. How do you open Event Viewer?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Type "Event Viewer" in Search, or <code>eventvwr.msc</code> in Run.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٨٠. كيف تفتح "محرر نهج المجموعة" (Group Policy Editor)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ اكتب <code>gpedit.msc</code> في Run (متاح فقط في الإصدارات Pro/Enterprise).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">180. How do you open Group Policy Editor?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Type <code>gpedit.msc</code> in Run (available only in Pro/Enterprise editions).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٨١. كيف تفتح "محرر التسجيل" (Registry Editor)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ اكتب <code>regedit</code> في Run (تحذير: التغيير قد يؤثر على النظام).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">181. How do you open Registry Editor?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Type <code>regedit</code> in Run (Warning: changes may affect the system).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٨٢. كيف تعيد تعيين شبكة (Network Reset)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → Network & Internet → Advanced network settings → Network Reset.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">182. How do you perform a Network Reset?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → Network & Internet → Advanced network settings → Network Reset.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٨٣. كيف تفتح "مركز الشبكة والمشاركة" (Network and Sharing Center)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Control Panel → Network and Internet → Network and Sharing Center.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">183. How do you open Network and Sharing Center?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Control Panel → Network and Internet → Network and Sharing Center.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٨٤. كيف تغير اسم الكمبيوتر (Computer Name)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → System → About → Rename this PC.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">184. How do you change the Computer Name?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → System → About → Rename this PC.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٨٥. كيف تنضم كمبيوتر إلى Domain؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → System → About → Domain or workgroup → Connect.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">185. How do you join a computer to a Domain?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → System → About → Domain or workgroup → Connect.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٨٦. كيف تفتح "النسخ الاحتياطي" (Backup)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Settings → System → Storage → Backup options (File History).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">186. How do you open Backup settings?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Settings → System → Storage → Backup options (File History).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٨٧. كيف تفتح "استعادة النظام" (System Restore)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ اكتب "Create a restore point" في Search → System Restore.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">187. How do you open System Restore?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Type "Create a restore point" in Search → System Restore.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٨٨. كيف تفتح "إدارة المهام" (Task Manager) من CMD؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ اكتب <code>taskmgr</code> في CMD أو Run.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">188. How do you open Task Manager from CMD?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Type <code>taskmgr</code> in CMD or Run.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٨٩. كيف تفتح "موجه الأوامر" كمسؤول (Administrator)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Start → اكتب "cmd" → Right-click → Run as administrator.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">189. How do you open Command Prompt as Administrator?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Start → type "cmd" → Right-click → Run as administrator.</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٩٠. كيف تفتح "PowerShell" كمسؤول؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ Start → اكتب "PowerShell" → Right-click → Run as administrator.</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">190. How do you open PowerShell as Administrator?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ Start → type "PowerShell" → Right-click → Run as administrator.</div>
+    </div>
+  </div>
+  <!-- ============================================================ -->
+<!-- ================= الجزء 10 من 10 ============================ -->
+<!-- ============================================================ -->
+
+  <!-- ============================================================ -->
+  <!-- القسم 7: مختصر جميع الاختصارات والأوامر (الأسئلة 191-210) -->
+  <!-- ============================================================ -->
+  <div class="q-section" id="sec7">
+    <h2>📌 ٧. مختصر جميع الاختصارات والأوامر (١٩١–٢١٠)</h2>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٩١. ما هو اختصار فتح "Run"؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + R</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">191. What is the shortcut to open Run?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + R</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٩٢. ما هو اختصار فتح "File Explorer"؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + E</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">192. What is the shortcut to open File Explorer?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + E</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٩٣. ما هو اختصار فتح "Settings"؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + I</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">193. What is the shortcut to open Settings?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + I</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٩٤. ما هو اختصار قفل الجهاز؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + L</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">194. What is the shortcut to lock the device?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + L</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٩٥. ما هو اختصار إظهار سطح المكتب؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + D</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">195. What is the shortcut to show the desktop?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + D</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٩٦. ما هو اختصار فتح "Task View"؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + Tab</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">196. What is the shortcut to open Task View?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + Tab</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٩٧. ما هو اختصار إنشاء "Virtual Desktop" جديد؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + Ctrl + D</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">197. What is the shortcut to create a new Virtual Desktop?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + Ctrl + D</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٩٨. ما هو اختصار التنقل بين "Virtual Desktops"؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + Ctrl + Left/Right</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">198. What is the shortcut to switch between Virtual Desktops?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + Ctrl + Left/Right</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">١٩٩. ما هو اختصار فتح "Task Manager"؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Ctrl + Shift + Esc</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">199. What is the shortcut to open Task Manager?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Ctrl + Shift + Esc</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٢٠٠. ما هو اختصار إنشاء مجلد جديد؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Ctrl + Shift + N</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">200. What is the shortcut to create a new folder?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Ctrl + Shift + N</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٢٠١. ما هو اختصار إعادة تسمية ملف؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>F2</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">201. What is the shortcut to rename a file?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>F2</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٢٠٢. ما هو اختصار تحديث (Refresh)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>F5</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">202. What is the shortcut for Refresh?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>F5</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٢٠٣. ما هو اختصار إغلاق النافذة الحالية؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Alt + F4</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">203. What is the shortcut to close the current window?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Alt + F4</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٢٠٤. ما هو اختصار فتح "Preview Pane"؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Alt + P</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">204. What is the shortcut to open Preview Pane?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Alt + P</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٢٠٥. ما هو اختصار فتح "Widgets"؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + W</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">205. What is the shortcut to open Widgets?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + W</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٢٠٦. ما هو اختيار فتح "Search"؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + S</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">206. What is the shortcut to open Search?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + S</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٢٠٧. ما هو اختصار فتح "Action Center" (مركز الإشعارات)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + A</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">207. What is the shortcut to open Action Center (Notification Center)?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + A</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٢٠٨. ما هو اختصار فتح "Quick Settings"؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + A</code> (نفس مركز الإشعارات في Windows 11).</div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">208. What is the shortcut to open Quick Settings?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + A</code> (same as Notification Center in Windows 11).</div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٢٠٩. ما هو اختصار فتح "Game Bar"؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + G</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">209. What is the shortcut to open Game Bar?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + G</code></div>
+    </div>
+
+    <div class="q-card" data-lang="ar">
+      <div class="q-text">٢١٠. ما هو اختصار فتح "Screen Snipping" (أداة القص)؟</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">عرض الحل</button>
+      <div class="q-answer">✅ <code>Win + Shift + S</code></div>
+    </div>
+    <div class="q-card" data-lang="en" style="display:none;">
+      <div class="q-text">210. What is the shortcut to open Screen Snipping (Snipping Tool)?</div>
+      <button class="btn btn-answer" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="q-answer">✅ <code>Win + Shift + S</code></div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- خاتمة الصفحة مع JavaScript -->
+  <!-- ============================================================ -->
+  <script>
+    function toggleAnswer(btn) {
+      const answer = btn.nextElementSibling;
+      if (answer && answer.classList.contains('q-answer')) {
+        answer.classList.toggle('show');
+        btn.textContent = answer.classList.contains('show') ? '🔒 إخفاء الحل' : 'عرض الحل';
+      }
+    }
+
+    function showAllAnswers() {
+      const answers = document.querySelectorAll('.q-answer');
+      answers.forEach(a => a.classList.add('show'));
+      const btns = document.querySelectorAll('.btn-answer');
+      btns.forEach(b => b.textContent = '🔒 إخفاء الحل');
+    }
+
+    function hideAllAnswers() {
+      const answers = document.querySelectorAll('.q-answer');
+      answers.forEach(a => a.classList.remove('show'));
+      const btns = document.querySelectorAll('.btn-answer');
+      btns.forEach(b => b.textContent = 'عرض الحل');
+    }
+
+    function setLang(lang) {
+      const arCards = document.querySelectorAll('[data-lang="ar"]');
+      const enCards = document.querySelectorAll('[data-lang="en"]');
+      const btns = document.querySelectorAll('.lang-toggle button');
+      
+      btns.forEach(b => b.classList.remove('active'));
+      
+      if (lang === 'ar') {
+        arCards.forEach(c => c.style.display = 'block');
+        enCards.forEach(c => c.style.display = 'none');
+        btns[0].classList.add('active');
+      } else {
+        arCards.forEach(c => c.style.display = 'none');
+        enCards.forEach(c => c.style.display = 'block');
+        btns[1].classList.add('active');
+      }
+    }
+  </script>
+
+  <!-- ============================================================ -->
+  <!-- خاتمة الصفحة -->
+  <!-- ============================================================ -->
+  <div class="footer-note">
+    ✅ تم الانتهاء من جميع الأسئلة (٢١٠ سؤالاً) – تغطي المقرر بالكامل مع CMD، الشبكة، المستخدمين، الإعدادات المتقدمة – بالتوفيق في الامتحان! 💪
+  </div>
+
+</div>
+</body>
+</html>
